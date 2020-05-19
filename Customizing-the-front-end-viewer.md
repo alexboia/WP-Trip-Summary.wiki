@@ -4,7 +4,7 @@ The overall structure of the WPTS front-end viewer is depicted in the image belo
 ![WPTS overall structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png)
 
 A couple of notes:
-* Each element is shown with their ID, CSS class and default inline style, if present;
+* Each element is shown with ids ID, CSS class and default inline style, if present;
 * If no content is available for a given tab (either track information or map), then that tab is not show;
 * If only one tab is shown, then that tab also has the CSS class `.abp01-full-tab`;
 * Content containers (`#abp01-techbox-info`, `#abp01-techbox-map`) are only shown when their corresponding tabs are selected.
