@@ -39,3 +39,4 @@ A couple of notes:
 | Front-end top teaser template | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/views/wpts-frontend-teaser.php) |
 | Front-end viewer template | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/views/wpts-frontend.php) |
 | Front-end viewer CSS file | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/media/css/abp01-frontend-main.css) |
+| Front-end viewer helper functions | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/views/helpers/controls.frontend.php) |
