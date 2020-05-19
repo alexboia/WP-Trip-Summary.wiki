@@ -15,7 +15,7 @@ A couple of notes:
 * Each element is shown with ids ID, CSS class and default inline style, if present;
 * If no content is available for a given tab (either track information or map), then that tab is not show;
 * If only one tab is shown, then that tab also has the CSS class `.abp01-full-tab`;
-* Content containers (`#abp01-techbox-info`, `#abp01-techbox-map`) are only shown when their corresponding tabs are selected.
+* Each of the content containers (`#abp01-techbox-info`, `#abp01-techbox-map`) is only shown when its corresponding tab is selected.
 
 ### The track information container
 
