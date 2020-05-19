@@ -1,7 +1,7 @@
 ## Front-end top teaser structure
 
 The structure of the front-end top teaser is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png).
-![WPTS top-teaser structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png).
+![WPTS top-teaser structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png)
 
 A couple of notes:
 * Each element is shown with ids ID, CSS class and default inline style, if present.
