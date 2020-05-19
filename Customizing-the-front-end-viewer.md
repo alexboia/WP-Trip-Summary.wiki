@@ -37,6 +37,8 @@ A couple of notes:
 * If the map fails to load, then a retry interface is displayed (`#abp01-map-retry-container`), with an error message (`#abp01-map-retry-message`) and a retry button (`#abp01-map-retry`);
 * The `#abp01-altitude-profile-container` element is only present if altitude profile is enabled in plug-in settings and is used to host the altitude profile chart, when the user requests it to be shown using the corresponding map control.
 
+## The front-end viewer data model
+
 ## Creating a new viewer theme
 
 ## Integrating the front-end viewer into your own theme
