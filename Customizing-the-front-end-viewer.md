@@ -19,6 +19,14 @@ A couple of notes:
 
 ### The track information container
 
+The structure of the track information container (`#abpp01-techbox-info`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png).
+![WPTS Viewer - Track Information Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png)
+
+A couple of notes:
+* Each element is shown with ids ID, CSS class and default inline style, if present;
+* Odd list elements are decorated with the `abp01-item-odd` CSS class;
+* Even list elements are decorated with the `abp01-item-even` CSS class.
+
 ### The map container
 
 ## Creating a new viewer theme
