@@ -1,5 +1,8 @@
 ## Front-end viewer structure
 
+The overall structure of the WPTS front-end viewer is depicted in the image below.
+![WPTS overall structure](wiki/wpts-viewer.png)
+
 ### The track information container
 
 ### The map container
