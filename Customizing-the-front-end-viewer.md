@@ -51,6 +51,11 @@ The structure of this object is described in the following table.
 | `info->isTrainRideTour` | `boolean` | Whether or not track information is for a train ride trip |
 | `track` | `stdClass` | Contains GPX track-related data |
 | `track->exists` | `boolean` | Whether or not a GPS track has been uploaded |
+| `postId` | `int` | The post ID to which the data set belongs |
+| `ajaxUrl` | `string` | Absolut URL to `admin-ajax.php` |
+| `ajaxGetTrackAction` | `string` | Action name to be used with `admin-ajax.php` in order to retrieve GPS detailed track data |
+| `downloadTrackAction` | `string` | Action name to be used with `admin-ajax.php` in order to download the GPS track file |
+| `imgBaseUrl` | `string` | URL to the plug-ins image folder |
 | `settings` | `stdClass` | Contains a snapshot of all the plug-in settings |
 
 ## Creating a new viewer theme
