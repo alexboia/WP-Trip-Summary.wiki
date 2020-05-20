@@ -39,6 +39,20 @@ A couple of notes:
 
 ## The front-end viewer data model
 
+When rendering front-end viewer templates, WPTS provides the required data using a plain `stdClass` object, usually available through the `$data` variable.
+The structure of this object is described in the following table.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `info` | `stdClass` | Contains track information data |
+| `info->exists` | `boolean` | Whether or not track information is available |
+| `info->isBikingTour` | `boolean` | Whether or not track information is for a biking trip |
+| `info->isHikingTour` | `boolean` | Whether or not track information is for a hiking trip |
+| `info->isTrainRideTour` | `boolean` | Whether or not track information is for a train ride trip |
+| `track` | `stdClass` | Contains GPX track-related data |
+| `track->exists` | `boolean` | Whether or not a GPS track has been uploaded |
+| `settings` | `stdClass` | Contains a snapshot of all the plug-in settings |
+
 ## Creating a new viewer theme
 
 ## Integrating the front-end viewer into your own theme
