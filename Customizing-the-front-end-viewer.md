@@ -83,7 +83,14 @@ This is herein referred to as `LookupDataItem`.
 | `info->hikingRecommendedSeasons` | `LookupDataItem[]` | The recommended seasons for the trip |
 | `info->hikingSurfaceType` | `LookupDataItem[]` | The path surface types encountered along the way |
 | `info->hikingRouteMarkers` | `string` | Description of what official trail markers to follow |
-| Fields available for train ride trips |  |  |
+| Fields available for train ride trips |  | [You may consult the field definitions over here]https://github.com/alexboia/WP-Trip-Summary/blob/a6491292e64b532ef7486f281518273bbc275ac4/lib/route/Info.php#L115) |
+| `info->trainRideDistance` | `float` | Total distance |
+| `info->trainRideChangeNumber` | `int` | How many trains were changed (how many connections) |
+| `info->trainRideGauge` | `float` | Railroad line gauge |
+| `info->trainRideOperator` | `LookupDataItem[]` | What companies operated the used trains |
+| `info->trainRideLineStatus` | `LookupDataItem[]` | Statuses for various sections of the line |
+| `info->trainRideElectrificationStatus` | `LookupDataItem[]` | Electrification statuses for various sections of the line |
+| `info->trainRideLineType` | `LookupDataItem[]` | Types (simple or double railway line) for various sections of the line |
 | `track` | `stdClass` | Contains GPX track-related data |
 | `track->exists` | `boolean` | Whether or not a GPS track has been uploaded |
 | `postId` | `int` | The post ID to which the data set belongs |
