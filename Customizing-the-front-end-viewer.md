@@ -11,13 +11,14 @@ The customizable theme elements are formalized in an interface, `Abp01_FrontendT
 * `function includeFrontendViewerStyles()` - Enqueue styles to be used with the front-end viewer;
 * `function registerFrontendViewerHelpers()` - Include the front-end viewer view helpers if needed;
 * `function renderTeaser(stdClass $data)` - Renders the trip summary front-end top teaser;
-* `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer.
+* `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer;
+* `function getVersion()` - Returns the current theme version.
 
 WP-Trip-Summary comes, out of the box, with two implementations of this interface, which you may want to look-up and use as examples:
 * [`Abp01_FrontendTheme_Default`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Default.php), which represents the core theme shipped with the plug-in;
 * [`Abp01_FrontendTheme_Decorator`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Decorator.php), which builds upon `Abp01_FrontendTheme_Default` and looks for overrides within the currently active blog theme (see below); if none are found, it reverts to the core elements.
 
-Now, minimally, you will want to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.  
+At a bare minimum, you need to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.  
 To achieve this, you need not implement the whole thing, but merely extend one of the above-mentioned classes, depending on whether you would like to allow overrides from the currently active blog theme or not.  
 Example:
 
@@ -30,8 +31,17 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
     public function includeFrontendViewerStyles() {
         wp_enqueue_style(/* ... whatever ... */);
     }
+
+    public function getVersion() {
+        //not strictly required when extending Abp01_FrontendTheme_Default 
+        //but recommended, since, otherwise,
+        //Abp01_FrontendTheme_Default's version will be returned.
+        return '0.1.0';
+    }
 }
 ```
+
+
 
 ## Integrating the front-end viewer into your own theme
 
