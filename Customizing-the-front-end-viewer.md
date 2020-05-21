@@ -46,10 +46,10 @@ The structure of this object is described below.
 
 These are types that describe multiple properties in the front-end viewer data model.
 
-#### Lookup option descriptor
+#### Lookup data item descriptor
 
 This is a plain `stdClass` object used to describe a value assigned from a pool of lookup data items. For instance, what type of bike it's recommended for a given trip.
-This is herein referred to as `LookupOptionDescriptor`.
+This is herein referred to as `LookupDataItem`.
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -68,6 +68,10 @@ This is herein referred to as `LookupOptionDescriptor`.
 | `info->isHikingTour` | `boolean` | Whether or not track information is for a hiking trip |
 | `info->isTrainRideTour` | `boolean` | Whether or not track information is for a train ride trip |
 | Fields available for biking trips |  |  |
+| `info->bikeDistance` | `float` | Total distance |
+| `info->bikeTotalClimb` | `float` | Total climb |
+| `info->bikeDifficultyLevel` | `LookupDataItem` | The difficulty level of the trip |
+| `info->bikeAccess` | `string` | Access information towards the start point and from the end point |
 | Fields available for hiking trips |  |  |
 | Fields available for train ride trips |  |  |
 | `track` | `stdClass` | Contains GPX track-related data |
