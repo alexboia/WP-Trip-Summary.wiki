@@ -72,6 +72,9 @@ This is herein referred to as `LookupDataItem`.
 | `info->bikeTotalClimb` | `float` | Total climb |
 | `info->bikeDifficultyLevel` | `LookupDataItem` | The difficulty level of the trip |
 | `info->bikeAccess` | `string` | Access information towards the start point and from the end point |
+| `info->bikeRecommendedSeasons` | `LookupDataItem[]` | The recommended seasons for the trip |
+| `info->bikePathSurfaceType` | `LookupDataItem[]` | The path surface types encountered along the way |
+| `info->bikeBikeType` | `LookupDataItem[]` | What bike types are recommended for the trip |
 | Fields available for hiking trips |  |  |
 | Fields available for train ride trips |  |  |
 | `track` | `stdClass` | Contains GPX track-related data |
