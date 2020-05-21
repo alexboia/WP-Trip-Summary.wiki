@@ -69,13 +69,20 @@ This is herein referred to as `LookupDataItem`.
 | `info->isTrainRideTour` | `boolean` | Whether or not track information is for a train ride trip |
 | Fields available for biking trips |  | [You may consult the field definitions over here](https://github.com/alexboia/WP-Trip-Summary/blob/a6491292e64b532ef7486f281518273bbc275ac4/lib/route/Info.php#L48) |
 | `info->bikeDistance` | `float` | Total distance |
-| `info->bikeTotalClimb` | `float` | Total climb |
+| `info->bikeTotalClimb` | `float` | Total climb/total altitude gain |
 | `info->bikeDifficultyLevel` | `LookupDataItem` | The difficulty level of the trip |
 | `info->bikeAccess` | `string` | Access information towards the start point and from the end point |
 | `info->bikeRecommendedSeasons` | `LookupDataItem[]` | The recommended seasons for the trip |
 | `info->bikePathSurfaceType` | `LookupDataItem[]` | The path surface types encountered along the way |
 | `info->bikeBikeType` | `LookupDataItem[]` | What bike types are recommended for the trip |
-| Fields available for hiking trips |  |  |
+| Fields available for hiking trips |  | [You may consult the field definitions over here](https://github.com/alexboia/WP-Trip-Summary/blob/a6491292e64b532ef7486f281518273bbc275ac4/lib/route/Info.php#L83) |
+| `info->hikingDistance` | `float` | Total distance |
+| `info->hikingTotalClimb` | `float` | Total climb/total altitude gain |
+| `info->hikingDifficultyLevel` | `LookupDataItem` | The difficulty level of the trip |
+| `info->hikingAccess` | `string` | Access information towards the start point and from the end point |
+| `info->hikingRecommendedSeasons` | `LookupDataItem[]` | The recommended seasons for the trip |
+| `info->hikingSurfaceType` | `LookupDataItem[]` | The path surface types encountered along the way |
+| `info->hikingRouteMarkers` | `string` | Description of what official trail markers to follow |
 | Fields available for train ride trips |  |  |
 | `track` | `stdClass` | Contains GPX track-related data |
 | `track->exists` | `boolean` | Whether or not a GPS track has been uploaded |
