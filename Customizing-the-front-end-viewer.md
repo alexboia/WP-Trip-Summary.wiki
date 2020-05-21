@@ -17,8 +17,9 @@ WP-Trip-Summary comes, out of the box, with two implementations of this interfac
 * [`Abp01_FrontendTheme_Default`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Default.php), which represents the core theme shipped with the plug-in;
 * [`Abp01_FrontendTheme_Decorator`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Decorator.php), which builds upon `Abp01_FrontendTheme_Default` and looks for overrides within the currently active blog theme (see below); if none are found, it reverts to the core elements.
 
-Now, minimally, you will want to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.
-To achieve this, you need not implement the whole thing, but merely extend one of the above-mentioned classes, depending on whether you would like to allow overrides from the currently active blog theme or not:
+Now, minimally, you will want to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.  
+To achieve this, you need not implement the whole thing, but merely extend one of the above-mentioned classes, depending on whether you would like to allow overrides from the currently active blog theme or not.  
+Example:
 
 ```php
 class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
