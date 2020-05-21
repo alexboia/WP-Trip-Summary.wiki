@@ -102,7 +102,20 @@ This is herein referred to as `LookupDataItem`.
 | `imgBaseUrl` | `string` | URL to the plug-ins image folder |
 | `settings` | `stdClass` | Contains a snapshot of all the plug-in settings |
 
-## Creating a new viewer theme
+## Creating a new front-end viewer theme
+
+A front-end viewer theme describes how trip summary front-end viewer's layout and styling.
+There are a couple of elements that form a theme:
+* the top teaser element (a small hint that's displayed on top of the post to notify the user that there's also some technical - so-to-speak - information related to the trip being described in the post;
+* the viewer itself, that's either inserted at the end of the post or at a specific location using a shortcode or a block;
+* the CSS styles that's applied to the above-mentioned elements;
+* the JavaScript files required to add interactivity, but that's not customizable at this moment.
+
+The customizable theme elements are formalized in an interface, `Abp01_FrontendTheme` ([look it up over here](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/FrontendTheme.php)), that defines the following methods:
+* `function includeFrontendViewerStyles()` - Enqueue styles to be used with the front-end viewer;
+* `function registerFrontendViewerHelpers()` - Include the front-end viewer view helpers if needed;
+* `function renderTeaser(stdClass $data)` - Renders the trip summary front-end top teaser;
+* `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer.
 
 ## Integrating the front-end viewer into your own theme
 
