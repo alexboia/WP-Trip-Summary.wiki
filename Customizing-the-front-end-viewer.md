@@ -14,10 +14,23 @@ The customizable theme elements are formalized in an interface, `Abp01_FrontendT
 * `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer.
 
 WP-Trip-Summary comes, out of the box, with two implementations of this interface, which you may want to look-up and use as examples:
-* `Abp01_FrontendTheme_Default`, which represents the core theme shipped with the plug-in;
-* `Abp01_FrontendTheme_Decorator`, which builds upon `Abp01_FrontendTheme_Default` and looks for overrides within the currently active blog theme (see below); if none are found, it reverts to the core elements.
+* [`Abp01_FrontendTheme_Default`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Default.php), which represents the core theme shipped with the plug-in;
+* [`Abp01_FrontendTheme_Decorator`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Decorator.php), which builds upon `Abp01_FrontendTheme_Default` and looks for overrides within the currently active blog theme (see below); if none are found, it reverts to the core elements.
 
 Now, minimally, you will want to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.
+To achieve this, you need not implement the whole thing, but merely extend one of the above-mentioned classes, depending on whether you would like to allow overrides from the currently active blog theme or not:
+
+```php
+class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
+    public function __construct(Abp01_Env $env) {//required
+        parent::__construct($env);
+    }
+
+    public function includeFrontendViewerStyles() {
+        wp_enqueue_style(/* ... whatever ... */);
+    }
+}
+```
 
 ## Integrating the front-end viewer into your own theme
 
