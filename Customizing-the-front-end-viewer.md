@@ -40,7 +40,25 @@ A couple of notes:
 ## The front-end viewer data model
 
 When rendering front-end viewer templates, WPTS provides the required data using a plain `stdClass` object, usually available through the `$data` variable.
-The structure of this object is described in the following table.
+The structure of this object is described below.
+
+### Commonly used types
+
+These are types that describe multiple properties in the front-end viewer data model.
+
+#### Lookup option descriptor
+
+This is a plain `stdClass` object used to describe a value assigned from a pool of lookup data items. For instance, what type of bike it's recommended for a given trip.
+This is herein referred to as `LookupOptionDescriptor`.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `id` | `int` | ID of the lookup data item assignment |
+| `type` | `string` | Type of lookup data item assignment |
+| `label` | `string` | The displayable label of the lookup data item. This is either the translated label (if translation is available for the current language) or the default label defined for the item. |
+| `hasTranslation` | `boolean` | Whether or not a translation is available for the current language. |
+
+### Structure of the data model itself
 
 | Property | Type | Description |
 | --- | --- | --- |
