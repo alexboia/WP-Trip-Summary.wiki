@@ -1,42 +1,3 @@
-## Front-end top teaser structure
-
-The structure of the front-end top teaser is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png).
-![WPTS top-teaser structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png)
-
-A couple of notes:
-* Each element is shown with ids ID, CSS class and default inline style, if present.
-
-## Front-end viewer structure
-
-The overall structure of the WPTS front-end viewer is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png).
-![WPTS overall structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png)
-
-A couple of notes:
-* Each element is shown with ids ID, CSS class and default inline style, if present;
-* If no content is available for a given tab (either track information or map), then that tab is not show;
-* If only one tab is shown, then that tab also has the CSS class `.abp01-full-tab`;
-* Each of the content containers (`#abp01-techbox-info`, `#abp01-techbox-map`) is only shown when its corresponding tab is selected.
-
-### The track information container
-
-The structure of the track information container (`#abpp01-techbox-info`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png).
-![WPTS Viewer - Track Information Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png)
-
-A couple of notes:
-* Each element is shown with ids ID, CSS class and default inline style, if present;
-* Odd list elements are decorated with the `abp01-item-odd` CSS class;
-* Even list elements are decorated with the `abp01-item-even` CSS class.
-
-### The map container
-
-The structure of the map container (`#abpp01-techbox-map`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png).
-![WPTS Viewer - Map Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png)
-
-A couple of notes:
-* Each element is shown with ids ID, CSS class and default inline style, if present;
-* If the map fails to load, then a retry interface is displayed (`#abp01-map-retry-container`), with an error message (`#abp01-map-retry-message`) and a retry button (`#abp01-map-retry`);
-* The `#abp01-altitude-profile-container` element is only present if altitude profile is enabled in plug-in settings and is used to host the altitude profile chart, when the user requests it to be shown using the corresponding map control.
-
 ## The front-end viewer data model
 
 When rendering front-end viewer templates, WPTS provides the required data using a plain `stdClass` object, usually available through the `$data` variable.
@@ -118,6 +79,47 @@ The customizable theme elements are formalized in an interface, `Abp01_FrontendT
 * `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer.
 
 ## Integrating the front-end viewer into your own theme
+
+## Structure of theme elements
+
+### Front-end top teaser structure
+
+The structure of the front-end top teaser is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png).
+![WPTS top-teaser structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png)
+
+A couple of notes:
+* Each element is shown with ids ID, CSS class and default inline style, if present.
+
+### Front-end viewer structure
+
+The overall structure of the WPTS front-end viewer is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png).
+![WPTS overall structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png)
+
+A couple of notes:
+* Each element is shown with ids ID, CSS class and default inline style, if present;
+* If no content is available for a given tab (either track information or map), then that tab is not show;
+* If only one tab is shown, then that tab also has the CSS class `.abp01-full-tab`;
+* Each of the content containers (`#abp01-techbox-info`, `#abp01-techbox-map`) is only shown when its corresponding tab is selected.
+
+#### The track information container
+
+The structure of the track information container (`#abpp01-techbox-info`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png).
+![WPTS Viewer - Track Information Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png)
+
+A couple of notes:
+* Each element is shown with ids ID, CSS class and default inline style, if present;
+* Odd list elements are decorated with the `abp01-item-odd` CSS class;
+* Even list elements are decorated with the `abp01-item-even` CSS class.
+
+#### The map container
+
+The structure of the map container (`#abpp01-techbox-map`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png).
+![WPTS Viewer - Map Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png)
+
+A couple of notes:
+* Each element is shown with ids ID, CSS class and default inline style, if present;
+* If the map fails to load, then a retry interface is displayed (`#abp01-map-retry-container`), with an error message (`#abp01-map-retry-message`) and a retry button (`#abp01-map-retry`);
+* The `#abp01-altitude-profile-container` element is only present if altitude profile is enabled in plug-in settings and is used to host the altitude profile chart, when the user requests it to be shown using the corresponding map control.
 
 ## Files that may be of interest
 | File | Link |
