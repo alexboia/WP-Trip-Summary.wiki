@@ -13,9 +13,11 @@ The customizable theme elements are formalized in an interface, `Abp01_FrontendT
 * `function renderTeaser(stdClass $data)` - Renders the trip summary front-end top teaser;
 * `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer.
 
-WP-Trip-Summary comes, out of the box, with two implementations of this interface:
+WP-Trip-Summary comes, out of the box, with two implementations of this interface, which you may want to look-up and use as examples:
 * `Abp01_FrontendTheme_Default`, which represents the core theme shipped with the plug-in;
 * `Abp01_FrontendTheme_Decorator`, which builds upon `Abp01_FrontendTheme_Default` and looks for overrides within the currently active blog theme (see below); if none are found, it reverts to the core elements.
+
+Now, minimally, you will want to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.
 
 ## Integrating the front-end viewer into your own theme
 
