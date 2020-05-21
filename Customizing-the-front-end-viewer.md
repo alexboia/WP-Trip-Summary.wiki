@@ -49,12 +49,17 @@ The structure of this object is described in the following table.
 | `info->isBikingTour` | `boolean` | Whether or not track information is for a biking trip |
 | `info->isHikingTour` | `boolean` | Whether or not track information is for a hiking trip |
 | `info->isTrainRideTour` | `boolean` | Whether or not track information is for a train ride trip |
+| Fields available for biking trips |  |  |
+| Fields available for hiking trips |  |  |
+| Fields available for train ride trips |  |  |
 | `track` | `stdClass` | Contains GPX track-related data |
 | `track->exists` | `boolean` | Whether or not a GPS track has been uploaded |
 | `postId` | `int` | The post ID to which the data set belongs |
 | `ajaxUrl` | `string` | Absolut URL to `admin-ajax.php` |
-| `ajaxGetTrackAction` | `string` | Action name to be used with `admin-ajax.php` in order to retrieve GPS detailed track data |
+| `ajaxGetTrackAction` | `string` | Action name to be used with `admin-ajax.php` in order to retrieve detailed GPS track data |
 | `downloadTrackAction` | `string` | Action name to be used with `admin-ajax.php` in order to download the GPS track file |
+| `nonceGet` | `string` | Nonce value to be used with `admin-ajax.php` in order to retrieve detailed GPS track data |
+| `nonceDownload` | `string` | Nonce value to be used with `admin-ajax.php` in order to download the GPS track file |
 | `imgBaseUrl` | `string` | URL to the plug-ins image folder |
 | `settings` | `stdClass` | Contains a snapshot of all the plug-in settings |
 
