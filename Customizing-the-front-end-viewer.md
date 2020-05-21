@@ -67,7 +67,7 @@ This is herein referred to as `LookupDataItem`.
 | `info->isBikingTour` | `boolean` | Whether or not track information is for a biking trip |
 | `info->isHikingTour` | `boolean` | Whether or not track information is for a hiking trip |
 | `info->isTrainRideTour` | `boolean` | Whether or not track information is for a train ride trip |
-| Fields available for biking trips |  |  |
+| Fields available for biking trips |  | [You may consult the field definitions over here](https://github.com/alexboia/WP-Trip-Summary/blob/a6491292e64b532ef7486f281518273bbc275ac4/lib/route/Info.php#L48) |
 | `info->bikeDistance` | `float` | Total distance |
 | `info->bikeTotalClimb` | `float` | Total climb |
 | `info->bikeDifficultyLevel` | `LookupDataItem` | The difficulty level of the trip |
