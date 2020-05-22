@@ -18,8 +18,11 @@ WP-Trip-Summary comes, out of the box, with two implementations of this interfac
 * [`Abp01_FrontendTheme_Default`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Default.php), which represents the core theme shipped with the plug-in;
 * [`Abp01_FrontendTheme_Decorator`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/frontendTheme/Decorator.php), which builds upon `Abp01_FrontendTheme_Default` and looks for overrides within the currently active blog theme (see below); if none are found, it reverts to the core elements.
 
+### Customizing the stylesheet only
+
 At a bare minimum, you need to provide a custom stylesheet and, truth be told, most of the times that's probably the only thing you'd want.  
 To achieve this, you need not implement the whole thing, but merely extend one of the above-mentioned classes, depending on whether you would like to allow overrides from the currently active blog theme or not.  
+Please see [the original stylesheet](https://github.com/alexboia/WP-Trip-Summary/blob/master/media/css/abp01-frontend-main.css), as well as the structure of the viewer elements described below for additional information.  
 Example:
 
 ```php
@@ -30,7 +33,8 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
 
     public function includeFrontendViewerStyles() {
         //Call parent's method if you'd like to keep
-        //the original stylesheet and only customize some of the elemtns
+        //the original stylesheet and only customize some of the elements
+        //If not, you may remove this line
         parent::includeFrontendViewerStyles();
         wp_enqueue_style(/* ... whatever ... */);
     }
@@ -44,7 +48,12 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
 }
 ```
 
+### Customizing the HTML structure
 
+If you would like to customize the HTML structure of some - but not all - of the elements, you may, of course, override additional methods (such as `renderTeaser()`, for example), but, if the entire core structure must be done await with, just implement the interface directly.   
+To this end, here are a couple of guidelines:
+* While it's possible to change the way the elements are laid out, those elements must exist and have the same ids and classes;
+* Tab navigation is implemented using jQuery.EasyTabs, which [has its own markup requirements](https://os.alfajango.com/easytabs/#required-markup).
 
 ## Integrating the front-end viewer into your own theme
 
