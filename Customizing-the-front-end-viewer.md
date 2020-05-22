@@ -53,7 +53,9 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
 If you would like to customize the HTML structure of some - but not all - of the elements, you may, of course, override additional methods (such as `renderTeaser()`, for example), but, if the entire core structure must be done await with, just implement the interface directly.   
 To this end, here are a couple of guidelines:
 * While it's possible to change the way the elements are laid out, those elements must exist and have the same ids and classes;
-* Tab navigation is implemented using `jQuery.EasyTabs`, which [has its own markup requirements](https://os.alfajango.com/easytabs/#required-markup).
+* Tab navigation is implemented using `jQuery.EasyTabs`, which [has its own markup requirements](https://os.alfajango.com/easytabs/#required-markup);
+* WP-Trip-Summary will pass an instance of [`Abp01_Env`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/Env.php) to your theme, so the constructor signature must be `public function __construct(Abp01_Env $env)`;
+* `Abp01_Env` provides you with access to information related to the current WP and plug-in execution environment.
 
 ## Integrating the front-end viewer into your own theme
 
@@ -62,15 +64,15 @@ To this end, here are a couple of guidelines:
 ### Front-end top teaser structure
 
 The structure of the front-end top teaser is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png).
-![WPTS top-teaser structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png)
+![WP-Trip-Summary top-teaser structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-top-teaser.png)
 
 A couple of notes:
 * Each element is shown with ids ID, CSS class and default inline style, if present.
 
 ### Front-end viewer structure
 
-The overall structure of the WPTS front-end viewer is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png).
-![WPTS overall structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png)
+The overall structure of the WP-Trip-Summary front-end viewer is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png).
+![WP-Trip-Summary overall structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer.png)
 
 A couple of notes:
 * Each element is shown with ids ID, CSS class and default inline style, if present;
@@ -81,7 +83,7 @@ A couple of notes:
 #### The track information container
 
 The structure of the track information container (`#abpp01-techbox-info`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png).
-![WPTS Viewer - Track Information Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png)
+![WP-Trip-Summary Viewer - Track Information Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-info.png)
 
 A couple of notes:
 * Each element is shown with ids ID, CSS class and default inline style, if present;
@@ -91,16 +93,17 @@ A couple of notes:
 #### The map container
 
 The structure of the map container (`#abpp01-techbox-map`) is depicted in the image below. [Click here for an enlarged version](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png).
-![WPTS Viewer - Map Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png)
+![WP-Trip-Summary Viewer - Map Container Structure](https://raw.githubusercontent.com/alexboia/WP-Trip-Summary/master/wiki/wpts-viewer-techbox-map.png)
 
 A couple of notes:
 * Each element is shown with ids ID, CSS class and default inline style, if present;
+* The actual map is loaded and rendered inside `#abp01-map`;
 * If the map fails to load, then a retry interface is displayed (`#abp01-map-retry-container`), with an error message (`#abp01-map-retry-message`) and a retry button (`#abp01-map-retry`);
 * The `#abp01-altitude-profile-container` element is only present if altitude profile is enabled in plug-in settings and is used to host the altitude profile chart, when the user requests it to be shown using the corresponding map control.
 
 ## The front-end viewer data model
 
-When rendering front-end viewer templates, WPTS provides the required data using a plain `stdClass` object, usually available through the `$data` variable.
+When rendering front-end viewer templates, WP-Trip-Summary provides the required data using a plain `stdClass` object, usually available through the `$data` variable.
 The structure of this object is described below.
 
 ### Commonly used types
