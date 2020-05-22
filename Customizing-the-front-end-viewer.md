@@ -55,7 +55,11 @@ To this end, here are a couple of guidelines:
 * While it's possible to change the way the elements are laid out, those elements must exist and have the same ids and classes;
 * Tab navigation is implemented using `jQuery.EasyTabs`, which [has its own markup requirements](https://os.alfajango.com/easytabs/#required-markup);
 * WP-Trip-Summary will pass an instance of [`Abp01_Env`](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/Env.php) to your theme, so the constructor signature must be `public function __construct(Abp01_Env $env)`;
-* `Abp01_Env` provides you with access to information related to the current WP and plug-in execution environment.
+* `Abp01_Env` provides you with access to information related to the current WP and plug-in execution environment, such as:
+  - `function getViewFilePath($viewFile)` - gets the path to a specified core WP-Trip-Summary view file;
+  - `function getViewHelpersFilePath($helperFile)` - gets the path to a specified core WP-Trip-Summary view file;
+  - `function getViewsDir()` - gets the root WP-Trip-Summary core views directory;
+  - `function getAjaxBaseUrl()` - URL to `admin-ajax.php`.
 
 ## Integrating the front-end viewer into your own theme
 
