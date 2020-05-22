@@ -53,7 +53,7 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
 If you would like to customize the HTML structure of some - but not all - of the elements, you may, of course, override additional methods (such as `renderTeaser()`, for example), but, if the entire core structure must be done await with, just implement the interface directly.   
 To this end, here are a couple of guidelines:
 * While it's possible to change the way the elements are laid out, those elements must exist and have the same ids and classes;
-* Tab navigation is implemented using jQuery.EasyTabs, which [has its own markup requirements](https://os.alfajango.com/easytabs/#required-markup).
+* Tab navigation is implemented using `jQuery.EasyTabs`, which [has its own markup requirements](https://os.alfajango.com/easytabs/#required-markup).
 
 ## Integrating the front-end viewer into your own theme
 
@@ -162,7 +162,6 @@ This is herein referred to as `LookupDataItem`.
 | `nonceDownload` | `string` | Nonce value to be used with `admin-ajax.php` in order to download the GPS track file |
 | `imgBaseUrl` | `string` | URL to the plug-ins image folder |
 | `settings` | `stdClass` | Contains a snapshot of all the plug-in settings |
-
 
 ## Files that may be of interest
 | File | Link |
