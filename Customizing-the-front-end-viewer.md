@@ -29,6 +29,9 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
     }
 
     public function includeFrontendViewerStyles() {
+        //Call parent's method if you'd like to keep
+        //the original stylesheet and only customize some of the elemtns
+        parent::includeFrontendViewerStyles();
         wp_enqueue_style(/* ... whatever ... */);
     }
 
