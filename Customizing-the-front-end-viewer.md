@@ -104,8 +104,17 @@ add_action('plugins_loaded', 'my_sexy_plugin_loaded');
 ## Integrating the front-end viewer into your own theme
 
 For theme developers, though, or for anyone that handles his/her own theme, there is a shortcut to all of the nonsense I just described. If you remember, I said something about a class `Abp01_FrontendTheme_Decorator`, which looks for overrides within the currently active blog theme. If no overrides are found, it reverts to the core elements.  
-As it turns out, this is the default theme that comes with WP Trip Summary, which means you need only abide by a certain file structure within your theme and you can get a custom front-end viewer with much less hassle.
+As it turns out, this is the default theme that comes with WP Trip Summary, which means you need only abide by a certain file structure within your theme and you can get a custom front-end viewer with much less hassle:
+1. Create a new directory structure in your theme's root: `abp01-viewer`, `abp01-viewer/media/css` and `abp01-viewer/helpers`;
+2. In that directory, create all the files you want to override (see table below for names);
+3. The data model is accessible via `$data` variable.
 
+| File | Location |
+| --- | --- |
+| Front-end top teaser template | `abp01-viewer/wpts-frontend-teaser.php` |
+| Front-end viewer template | `abp01-viewer/wpts-frontend.php` |
+| Front-end viewer CSS file | `abp01-viewer/media/css/abp01-frontend-main.css` |
+| Front-end viewer helper functions | `abp01-viewer/helpers/controls.frontend.php` |
 
 ## Structure of theme elements
 
