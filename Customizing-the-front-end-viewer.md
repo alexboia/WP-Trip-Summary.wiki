@@ -1,3 +1,6 @@
+## Contents
+1. [Creating a new front-end viewer theme](#creating-a-new-front-end-viewer-theme)
+
 ## Creating a new front-end viewer theme
 
 A front-end viewer theme describes the trip summary front-end viewer's layout and styling.
