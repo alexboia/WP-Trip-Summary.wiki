@@ -9,7 +9,7 @@
 
 A front-end viewer theme describes the trip summary front-end viewer's layout and styling.
 There are a couple of elements that form a theme:
-* the top teaser element (a small hint that's displayed on top of the post to notify the user that there's also some technical - so-to-speak - information related to the trip being described in the post;
+* the top teaser element (a small hint that's displayed on top of the post to notify the user that there's also some technical - so-to-speak - information related to the trip being described in the post);
 * the viewer itself, that's either inserted at the end of the post or at a specific location using a shortcode or a block;
 * the CSS styles that's applied to the above-mentioned elements;
 * the JavaScript files required to add interactivity, but that's not customizable at this moment.
