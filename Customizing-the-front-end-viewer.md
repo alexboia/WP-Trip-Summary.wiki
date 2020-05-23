@@ -9,7 +9,7 @@ There are a couple of elements that form a theme:
 
 The customizable theme elements are formalized in an interface, `Abp01_FrontendTheme` ([look it up over here](https://github.com/alexboia/WP-Trip-Summary/blob/master/lib/FrontendTheme.php)), that defines the following methods:
 * `function includeFrontendViewerStyles()` - Enqueue styles to be used with the front-end viewer;
-* `function registerFrontendViewerHelpers()` - Include the front-end viewer view helpers if needed;
+* `function registerFrontendViewerHelpers()` - Include the front-end viewer view helpers if needed (see below);
 * `function renderTeaser(stdClass $data)` - Renders the trip summary front-end top teaser;
 * `function renderViewer(stdClass $data)` - Renders the trip summary front-end viewer;
 * `function getVersion()` - Returns the current theme version.
@@ -29,6 +29,12 @@ Example:
 class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
     public function __construct(Abp01_Env $env) {//required
         parent::__construct($env);
+    }
+
+    public function registerFrontendViewerHelpers() {
+        //include your own view helpers (see below) if needed before the following line;
+        //if there is no need to overwrite view helpers, skip overriding this method.
+        parent::registerFrontendViewerHelpers();
     }
 
     public function includeFrontendViewerStyles() {
@@ -60,6 +66,25 @@ To this end, here are a couple of guidelines:
   - `function getViewHelpersFilePath($helperFile)` - gets the path to a specified core WP-Trip-Summary view file;
   - `function getViewsDir()` - gets the root WP-Trip-Summary core views directory;
   - `function getAjaxBaseUrl()` - URL to `admin-ajax.php`.
+
+### Customizing the view helpers
+
+View helpers are functions used when generating the HTML output.  
+Currently, there are three view helper functions ([check out the entire file over here](https://github.com/alexboia/WP-Trip-Summary/blob/master/views/helpers/controls.frontend.php)):
+* `function abp01_extract_value_from_frontend_data($data, $field)` - Extracts a field value from the info data store (`$data->info`);
+* `function abp01_format_info_item_value($value, $suffix)` - Format the given value, also adding a suffix if not empty.
+* `function abp01_display_info_item($data, $field, $fieldLabel, $suffix = '')` - Render a track information item, given the main data store, the field, the label and an optional suffix ([used over here](https://github.com/alexboia/WP-Trip-Summary/blob/a6491292e64b532ef7486f281518273bbc275ac4/views/wpts-frontend.php#L56)).
+
+Most of the times you will only need to overwrite `abp01_display_info_item`, especially if you're going to change the entire HTML structure of the front-end viewer.
+
+To overwrite only some of the core view helpers, either inherit from `Abp01_FrontendTheme_Default` (or `Abp01_FrontendTheme_Decorator`) as described above or, in case of directly implementing the `Abp01_FrontendTheme` interface, use `Abp01_Env::getViewHelpersFilePath($helpersFilePath)` to obtain the path to the core view helpers file and include it:
+
+```php
+public function registerFrontendViewerHelpers() {
+    //include your own view helpers file before the following line.
+    require_once $this->_env->getViewHelpersFilePath('controls.frontend.php');
+}
+```
 
 ## Integrating the front-end viewer into your own theme
 
