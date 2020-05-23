@@ -237,3 +237,4 @@ This is herein referred to as `LookupDataItem`.
 | Front-end viewer template | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/views/wpts-frontend.php) |
 | Front-end viewer CSS file | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/media/css/abp01-frontend-main.css) |
 | Front-end viewer helper functions | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/views/helpers/controls.frontend.php) |
+| Front-end viewer JavaScript file | [Click here](https://github.com/alexboia/WP-Trip-Summary/blob/master/media/js/abp01-frontend-main.js) |
