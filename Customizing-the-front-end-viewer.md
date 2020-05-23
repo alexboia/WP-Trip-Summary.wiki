@@ -1,5 +1,9 @@
 ## Contents
 1. [Creating a new front-end viewer theme](#creating-a-new-front-end-viewer-theme)
+2. [Integrating the front-end viewer into your own theme](#integrating-the-front-end-viewer-into-your-own-theme)
+3. [Structure of theme elements](#structure-of-theme-elements)
+4. [The front-end viewer data model](#the-front-end-viewer-data-model)
+5. [Files that may be of interest](#files-that-may-be-of-interest)
 
 ## Creating a new front-end viewer theme
 
