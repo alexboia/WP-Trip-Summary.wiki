@@ -32,7 +32,7 @@ class My_Sexy_Theme extends extends Abp01_FrontendTheme_Default {
     }
 
     public function registerFrontendViewerHelpers() {
-        //include your own view helpers (see below) if needed before the following line;
+        //include your own view helpers (see below), if needed, before the following line;
         //if there is no need to overwrite view helpers, skip overriding this method.
         parent::registerFrontendViewerHelpers();
     }
@@ -84,6 +84,21 @@ public function registerFrontendViewerHelpers() {
     //include your own view helpers file before the following line.
     require_once $this->_env->getViewHelpersFilePath('controls.frontend.php');
 }
+```
+
+### Putting it all together
+
+Besides defining your theme as described above, you need to tell WP-Trip-Summary how to use it.  
+To achieve this, put all your stuff together in a WP plug-in and bind to the `abp01_get_frotend_theme_class` hook (which is called during the execution of WP's `init` action hook) and return the name of your theme class. For instance, you might do this on `plugins_loaded`:
+
+```php
+function my_sexy_plugin_loaded() {
+    add_filter('abp01_get_frotend_theme_class', function($currentThemeClass) {
+        return 'My_Sexy_Theme';
+    });
+}
+
+add_action('plugins_loaded', 'my_sexy_plugin_loaded');
 ```
 
 ## Integrating the front-end viewer into your own theme
