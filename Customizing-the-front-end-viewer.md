@@ -103,6 +103,10 @@ add_action('plugins_loaded', 'my_sexy_plugin_loaded');
 
 ## Integrating the front-end viewer into your own theme
 
+For theme developers, though, or for anyone that handles his/her own theme, there is a shortcut to all of the nonsense I just described. If you remember, I said something about a class `Abp01_FrontendTheme_Decorator`, which looks for overrides within the currently active blog theme. If no overrides are found, it reverts to the core elements.  
+As it turns out, this is the default theme that comes with WP Trip Summary, which means you need only abide by a certain file structure within your theme and you can get a custom front-end viewer with much less hassle.
+
+
 ## Structure of theme elements
 
 ### Front-end top teaser structure
