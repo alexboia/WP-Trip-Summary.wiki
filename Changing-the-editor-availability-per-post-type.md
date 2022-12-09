@@ -1,6 +1,9 @@
 Normally, the WP Trip Summary editor is available only for `post` and `page` post types.
 However, as of 0.2.8, you can alter this behavior by using the `abp01_trip_summary_available_for_post_types` filter.
+
 The filter has only one parameter, the current list of post types for which the editor is enabled.
+
+You don't have to do any work to get it displayed, since the trip summary viewer will only be rendered if there is any actual data to go on.
 
 ```php
 function e01_get_trip_summary_available_for_post_types($postTypes) {
